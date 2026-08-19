@@ -1,0 +1,140 @@
+/* 怪奇物语 状态栏 —— Synthwave 复古霓虹主题 */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  /* 功能语义配色（Synthwave 霓虹） */
+  --c-primary: #ff2a6d;      /* 主色：标题、重点、霓虹粉 */
+  --c-accent: #05d9e8;       /* 强调：进度条、高亮、霓虹青 */
+  --c-success: #21fa90;      /* 健康/安全 */
+  --c-warning: #f9f002;      /* 警告 */
+  --c-danger: #ff3860;       /* 危险/高威胁 */
+  --c-surface: #1a1a2e;      /* 区块背景 */
+  --c-surface-alt: #241b3a;  /* 次级背景 */
+  --c-bg: #0d0d1a;           /* 页面背景 */
+  --c-text: #eaeaf6;         /* 主文字 */
+  --c-text-muted: #8f8fb0;   /* 次要文字 */
+  --c-border: #3a2a5e;       /* 边框 */
+
+  --font-synth: 'Courier New', 'Consolas', 'Microsoft YaHei', monospace;
+}
+
+html,
+body {
+  background: transparent;
+  color: var(--c-text);
+  font-family: var(--font-synth);
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+/* 状态卡容器 */
+.status-card {
+  width: 100%;
+  max-width: 720px;
+  margin: 0 auto;
+  background: var(--c-bg);
+  border: 2px solid var(--c-primary);
+  box-shadow: 0 0 14px rgba(255, 42, 109, 0.32), inset 0 0 28px rgba(5, 217, 232, 0.05);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* 分区标题 */
+.section-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  font-size: 0.8rem;
+  font-weight: bold;
+  letter-spacing: 0.1em;
+  color: var(--c-accent);
+  background: var(--c-surface-alt);
+  border-bottom: 1px solid var(--c-border);
+}
+
+.section-title::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  background: var(--c-primary);
+  box-shadow: 0 0 6px var(--c-primary);
+}
+
+/* 分区容器 */
+.section {
+  border-bottom: 1px solid var(--c-border);
+}
+
+.section:last-child {
+  border-bottom: none;
+}
+
+/* 分区内容 */
+.content {
+  padding: 8px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* 行 */
+.row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* 标签 */
+.label {
+  color: var(--c-text-muted);
+  font-size: 0.76rem;
+  white-space: nowrap;
+}
+
+/* 值 */
+.value {
+  font-weight: bold;
+  color: var(--c-text);
+}
+
+/* 进度条 */
+.bar {
+  flex: 1;
+  height: 8px;
+  background: var(--c-surface);
+  border: 1px solid var(--c-border);
+  overflow: hidden;
+}
+
+.bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--c-accent), var(--c-primary));
+  box-shadow: 0 0 6px var(--c-accent);
+  transition: width 0.25s ease;
+}
+
+/* 标签徽章 */
+.tag {
+  display: inline-block;
+  padding: 1px 6px;
+  border: 1px solid var(--c-border);
+  background: var(--c-surface);
+  color: var(--c-text);
+  font-size: 0.72rem;
+  white-space: nowrap;
+}
+
+/* 空状态 */
+.empty {
+  color: var(--c-text-muted);
+  font-style: italic;
+  font-size: 0.8rem;
+  padding: 6px 0;
+}
